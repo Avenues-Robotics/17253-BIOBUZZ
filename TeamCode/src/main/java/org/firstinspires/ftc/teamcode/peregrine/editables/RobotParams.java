@@ -53,6 +53,6 @@ public final class RobotParams {
     public static double positionBlockerOpen = 0.09;
     public static double positionBlockerClosed = 0.15;
 
-    public static double positionFlowerIntakeOpen = 0.5;
-    public static double positionFlowerIntakeClosed = 0.28;
+    public static double positionFlowerIntakeOpen = 0.85;
+    public static double positionFlowerIntakeClosed = 0.63;
 }

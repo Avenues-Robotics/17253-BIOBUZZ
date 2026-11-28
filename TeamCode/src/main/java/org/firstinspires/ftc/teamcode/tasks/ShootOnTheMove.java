@@ -56,6 +56,7 @@ public class ShootOnTheMove extends Task {
     public void setHivePose(Pose2D hivePose) {
         this.hivePose = hivePose;
     }
+    public Pose2D getHivePose(){return hivePose;}
 
     /**
      * Computes the virtual hive from the robot's current pose and velocity, then runs

@@ -20,6 +20,8 @@ import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
 import org.firstinspires.ftc.teamcode.peregrine.editables.GlobalVariables;
 import org.firstinspires.ftc.teamcode.peregrine.editables.RobotParams;
 import org.firstinspires.ftc.teamcode.tasks.BlockerController;
+import org.firstinspires.ftc.teamcode.tasks.FiringSequence;
+import org.firstinspires.ftc.teamcode.tasks.FlowerIntakeController;
 import org.firstinspires.ftc.teamcode.tasks.SOTMPoseSupplier;
 import org.firstinspires.ftc.teamcode.tasks.ShootOffTheMove;
 import org.firstinspires.ftc.teamcode.tasks.ShootOnTheMove;
@@ -75,32 +77,16 @@ public class RedTeleop extends PeregrineOpMode {
 
         Task teleopMovement = new TeleopMovement(this);
 
+        Task flowerIntakeController = new TeleopTask(this,
+                new FlowerIntakeController(this),
+                () -> gamepad1.left_bumper,
+                false);
+
         // Fires a volley when the right trigger is pressed. Same steps as FiringSequence, but uses this
         // opmode's own sequenceActive flag and Dashboard-tunable delays.
         TeleopTask transferSequence = new TeleopTask (
                 this,
-                new SeriesTask(
-                        new InstantTask(() -> sequenceActive = true),
-
-                        new WaitTask(this, windDownDelay),
-
-                        new ParallelRaceTask(
-
-                                new BlockerController(this),
-
-                                new SeriesTask(
-
-                                    new WaitTask(this, blockerDelay),
-                                        new TransferController(this, 1)
-
-                                ),
-
-                                new WaitTask(this, launchDuration)
-
-                                ),
-
-                        new InstantTask(() -> sequenceActive = false)
-                ),
+                new FiringSequence(this),
 
                 () -> gamepad1.right_trigger>0.7 &&
                         Math.abs(globalVariables.turretVelocityErrorTPS) < 25 &&
@@ -112,7 +98,8 @@ public class RedTeleop extends PeregrineOpMode {
                 shootOnTheMove,
                 transferSequence,
                 transferController,
-                teleopMovement
+                teleopMovement,
+                flowerIntakeController
         );
     }
 
@@ -120,6 +107,7 @@ public class RedTeleop extends PeregrineOpMode {
     @Override
     public void initStart() {
         hardware.blocker.setPosition(RobotParams.positionBlockerClosed);
+        hardware.flowerIntake.setPosition(RobotParams.positionFlowerIntakeClosed);
         globalVariables.alliance = GlobalVariables.Alliance.BLUE;
         hardware.declinationMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         hardware.declinationMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);

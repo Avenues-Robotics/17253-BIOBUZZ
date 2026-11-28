@@ -26,21 +26,27 @@ public class FiringSequence extends SeriesTask {
      */
     public FiringSequence(PeregrineOpMode opMode) {
         super(
-                // Tell the rest of the opMode a shot is happening, so the background transfer stops.
-                new InstantTask(() -> opMode.globalVariables.sequenceActive = true),
-                // Give the background transfer time to wind down.
+                new InstantTask(() -> {opMode.globalVariables.sequenceActive = true;
+                opMode.hardware.transferL.setPower(0);
+                opMode.hardware.transferR.setPower(0);}),
+
                 new WaitTask(opMode, 100),
-                // Ends when the 500 ms wait ends, which also closes the blocker and stops the transfer.
+
                 new ParallelRaceTask(
+
                         new BlockerController(opMode),
-                        // Start feeding a little after the blocker starts opening.
+
                         new SeriesTask(
+
                                 new WaitTask(opMode, 100),
-                                new TransferController(opMode, 1)
+                                new TransferController(opMode, 1, false)
+
                         ),
-                        new WaitTask(opMode, 700)
+
+                        new WaitTask(opMode, 500)
+
                 ),
-                // Hand the transfer back to the background controller.
+
                 new InstantTask(() -> opMode.globalVariables.sequenceActive = false)
         );
     }

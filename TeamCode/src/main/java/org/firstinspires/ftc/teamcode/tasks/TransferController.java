@@ -25,6 +25,8 @@ public class TransferController extends Task {
     public static long msReverse = 1000;
     public static double maxCurrent = 12;
 
+    boolean heedSequenceActive;
+
     /**
      * Creates a TransferController.
      *
@@ -35,6 +37,12 @@ public class TransferController extends Task {
         this.opMode = opMode;
         this.powerTransfer = powerTransfer;
         timeSinceReverse = new ElapsedTime(msReverse);
+        heedSequenceActive = true;
+    }
+
+    public TransferController(PeregrineOpMode opMode, double powerTransfer, boolean heedSequenceActive) {
+        this(opMode, powerTransfer);
+        this.heedSequenceActive = heedSequenceActive;
     }
 
     /**
@@ -52,9 +60,8 @@ public class TransferController extends Task {
             timeSinceReverse.reset();
         }
 
-        if (opMode.globalVariables.sequenceActive) {
-            opMode.hardware.transferR.setPower(0);
-            opMode.hardware.transferL.setPower(0);
+        if (opMode.globalVariables.sequenceActive && heedSequenceActive) {
+            return false;
         } else if (timeSinceReverse.milliseconds() < msReverse) {
             opMode.hardware.transferR.setPower(-powerTransfer);
             opMode.hardware.transferL.setPower(-powerTransfer);
@@ -75,8 +82,7 @@ public class TransferController extends Task {
     /** @return a fresh TransferController with the same opMode and power */
     @Override
     public Task reset() {
-
-       return new TransferController(opMode, powerTransfer);
+       return new TransferController(opMode, powerTransfer, heedSequenceActive);
     }
 
 }
