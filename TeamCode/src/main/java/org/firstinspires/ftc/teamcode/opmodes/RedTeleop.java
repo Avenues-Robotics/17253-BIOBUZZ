@@ -44,10 +44,12 @@ public class RedTeleop extends PeregrineOpMode {
     // How long the blocker stays open per volley, in ms.
     public static int launchDuration = 500;
 
+    public static double transferSpeed = 1;
+
     /** @return the field origin; teleop doesn't assume a known start */
     @Override
     public Pose2D startingPose() {
-        return null;
+        return new Pose2D(DistanceUnit.CM, 154.826, -42.406, AngleUnit.RADIANS, Math.PI);
     }
     @Override
     public boolean buildOptimalityEngine() { // SHOULD WORK WITHOUT SD CARD cause i made the method public instead of protected in calibration and paregrine opmode
@@ -65,7 +67,7 @@ public class RedTeleop extends PeregrineOpMode {
         SOTMPoseSupplier sotmPoseSupplier = new SOTMPoseSupplier(this, shootOnTheMove);
 
         // Runs the transfer constantly, except while a firing sequence is running.
-        TransferController transferController = new TransferController(this, 1);
+        TransferController transferController = new TransferController(this, transferSpeed);
 
         Task teleopMovement = new TeleopMovement(this);
 
@@ -112,7 +114,9 @@ public class RedTeleop extends PeregrineOpMode {
     @Override
     public void initStart() {
         hardware.blocker.setPosition(RobotParams.positionBlockerClosed);
-        globalVariables.alliance = GlobalVariables.Alliance.RED;
+        globalVariables.alliance = GlobalVariables.Alliance.BLUE;
+        hardware.declinationMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        hardware.declinationMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     @Override

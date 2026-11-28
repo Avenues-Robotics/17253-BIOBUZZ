@@ -17,18 +17,16 @@ public class FlowerIntakeController extends Task {
     @Override
     public boolean run() {
         opMode.hardware.flowerIntake.setPosition(positionFlowerIntakeOpen);
-
         return false;
     }
 
     @Override
     public void end() {
-        opMode.hardware.blocker.setPosition(positionFlowerIntakeClosed);
+        opMode.hardware.flowerIntake.setPosition(positionFlowerIntakeClosed);
     }
 
     @Override
     public Task reset() {
-
         return new FlowerIntakeController(opMode);
     }
 

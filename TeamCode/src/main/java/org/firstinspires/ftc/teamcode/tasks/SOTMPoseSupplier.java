@@ -43,7 +43,7 @@ public class SOTMPoseSupplier extends Task {
                 // x: the hive on the same side of the field as the robot.
                 opMode.localizer.getPose().getX(DistanceUnit.CM) > 0 ? 49.64 : -49.64,
                 // y: the hive belonging to our alliance.
-                opMode.globalVariables.alliance == GlobalVariables.Alliance.RED ? 31.29 : -31.29,
+                opMode.globalVariables.alliance == GlobalVariables.Alliance.RED ? 21.29 : -41.29,
                 AngleUnit.RADIANS, 0));
         return false;
     }

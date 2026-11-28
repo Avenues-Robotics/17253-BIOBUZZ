@@ -23,7 +23,7 @@ public class TransferController extends Task {
     ElapsedTime runtime;
 
     public static long msReverse = 1000;
-    public static double maxCurrent = 6;
+    public static double maxCurrent = 12;
 
     /**
      * Creates a TransferController.

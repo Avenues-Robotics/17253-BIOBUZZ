@@ -38,7 +38,7 @@ public class FiringSequence extends SeriesTask {
                                 new WaitTask(opMode, 100),
                                 new TransferController(opMode, 1)
                         ),
-                        new WaitTask(opMode, 500)
+                        new WaitTask(opMode, 700)
                 ),
                 // Hand the transfer back to the background controller.
                 new InstantTask(() -> opMode.globalVariables.sequenceActive = false)
