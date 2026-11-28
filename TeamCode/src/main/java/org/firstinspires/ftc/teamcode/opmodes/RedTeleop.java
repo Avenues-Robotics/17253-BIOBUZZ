@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -67,7 +68,10 @@ public class RedTeleop extends PeregrineOpMode {
         SOTMPoseSupplier sotmPoseSupplier = new SOTMPoseSupplier(this, shootOnTheMove);
 
         // Runs the transfer constantly, except while a firing sequence is running.
-        TransferController transferController = new TransferController(this, transferSpeed);
+        Task transferController = new TeleopTask(this,
+                new TransferController(this, transferSpeed),
+                () -> gamepad1.right_bumper,
+                false);
 
         Task teleopMovement = new TeleopMovement(this);
 
@@ -98,7 +102,9 @@ public class RedTeleop extends PeregrineOpMode {
                         new InstantTask(() -> sequenceActive = false)
                 ),
 
-                () -> gamepad1.right_trigger>0.7,
+                () -> gamepad1.right_trigger>0.7 &&
+                        Math.abs(globalVariables.turretVelocityErrorTPS) < 25 &&
+                        Math.abs(globalVariables.turretHeadingErrorRad) < 0.05,
                 true);
 
         return new ParallelTask(

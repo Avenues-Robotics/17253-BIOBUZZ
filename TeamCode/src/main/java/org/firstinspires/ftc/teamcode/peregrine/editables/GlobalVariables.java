@@ -18,9 +18,14 @@ public class GlobalVariables {
     // This match's alliance. Autos set it in defineTasks(); defaults to RED.
     public Alliance alliance;
 
+    public double turretHeadingErrorRad;
+    public double turretVelocityErrorTPS;
+
     /** Starts with no firing sequence active and the alliance set to RED. */
     public GlobalVariables() {
         sequenceActive = false;
         alliance = Alliance.RED;
+        turretHeadingErrorRad = 0;
+        turretVelocityErrorTPS = 0;
     }
 }

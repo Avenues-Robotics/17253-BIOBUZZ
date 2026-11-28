@@ -13,11 +13,14 @@ import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
  */
 public class LauncherVelocityController extends Task {
 
+    public double Vtarg;
+
     /**
      * @param opMode the opMode whose {@code hardware.flywheel} this task drives
      */
     public LauncherVelocityController(PeregrineOpMode opMode) {
         this.opMode = opMode;
+        Vtarg = 0;
     }
 
     /**
@@ -27,6 +30,7 @@ public class LauncherVelocityController extends Task {
      */
     public void setVtarg(double Vtarg){
         opMode.hardware.flywheel.setVelocity(Vtarg);
+        this.Vtarg = Vtarg;
     }
 
     /**
@@ -37,6 +41,7 @@ public class LauncherVelocityController extends Task {
     @Override
     public boolean run() {
         opMode.telem.addData("Current Velocity", opMode.hardware.flywheel.getVelocity());
+        opMode.globalVariables.turretVelocityErrorTPS = opMode.hardware.flywheel.getVelocity() - Vtarg;
         return false;
     }
 
