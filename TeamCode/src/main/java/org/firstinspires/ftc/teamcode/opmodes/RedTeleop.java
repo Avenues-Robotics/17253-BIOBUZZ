@@ -75,6 +75,11 @@ public class RedTeleop extends PeregrineOpMode {
                 () -> gamepad1.right_bumper,
                 false);
 
+        Task reverseTransferController = new TeleopTask(this,
+                new TransferController(this, -transferSpeed),
+                () -> gamepad1.left_trigger > 0.7,
+                false);
+
         Task teleopMovement = new TeleopMovement(this);
 
         Task flowerIntakeController = new TeleopTask(this,
@@ -98,6 +103,7 @@ public class RedTeleop extends PeregrineOpMode {
                 shootOnTheMove,
                 transferSequence,
                 transferController,
+                reverseTransferController,
                 teleopMovement,
                 flowerIntakeController
         );
