@@ -22,6 +22,7 @@ import org.firstinspires.ftc.teamcode.peregrine.editables.RobotParams;
 import org.firstinspires.ftc.teamcode.tasks.BlockerController;
 import org.firstinspires.ftc.teamcode.tasks.FiringSequence;
 import org.firstinspires.ftc.teamcode.tasks.FlowerIntakeController;
+import org.firstinspires.ftc.teamcode.tasks.LocalizationOffsetor;
 import org.firstinspires.ftc.teamcode.tasks.SOTMPoseSupplier;
 import org.firstinspires.ftc.teamcode.tasks.ShootOffTheMove;
 import org.firstinspires.ftc.teamcode.tasks.ShootOnTheMove;
@@ -52,7 +53,7 @@ public class RedTeleop extends PeregrineOpMode {
     /** @return the field origin; teleop doesn't assume a known start */
     @Override
     public Pose2D startingPose() {
-        return new Pose2D(DistanceUnit.CM, 154.826, -42.406, AngleUnit.RADIANS, Math.PI);
+        return new Pose2D(DistanceUnit.CM, 161.474, -33.778, AngleUnit.RADIANS, Math.PI);
     }
     @Override
     public boolean buildOptimalityEngine() { // SHOULD WORK WITHOUT SD CARD cause i made the method public instead of protected in calibration and paregrine opmode
@@ -69,10 +70,12 @@ public class RedTeleop extends PeregrineOpMode {
         ShootOnTheMove shootOnTheMove = new ShootOnTheMove(this);
         SOTMPoseSupplier sotmPoseSupplier = new SOTMPoseSupplier(this, shootOnTheMove);
 
+        LocalizationOffsetor offsetor = new LocalizationOffsetor(this, shootOnTheMove);
+
         // Runs the transfer constantly, except while a firing sequence is running.
         Task transferController = new TeleopTask(this,
                 new TransferController(this, transferSpeed),
-                () -> gamepad1.right_bumper,
+                () -> gamepad1.right_bumper || gamepad1.left_bumper,
                 false);
 
         Task teleopMovement = new TeleopMovement(this);
@@ -99,7 +102,8 @@ public class RedTeleop extends PeregrineOpMode {
                 transferSequence,
                 transferController,
                 teleopMovement,
-                flowerIntakeController
+                flowerIntakeController,
+                offsetor
         );
     }
 

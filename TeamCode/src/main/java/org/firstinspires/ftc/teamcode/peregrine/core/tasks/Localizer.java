@@ -112,4 +112,9 @@ public class Localizer extends Task {
     public void setOffsetX(double offsetX){this.offsetX = offsetX;}
     public void setOffsetY(double offsetY){this.offsetY = offsetY;}
 
+    public void setPose(Pose2D newPose) {
+        opMode.hardware.odo.setPosition(newPose);
+        offsetX = 0;
+        offsetY = 0;
+    }
 }
