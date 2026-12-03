@@ -31,7 +31,7 @@ public class Hardware {
     // Launcher flywheel. A DcMotorEx so it can be run at a set velocity, see LauncherVelocityController.
     public DcMotorEx flywheel;
     // Turns the launcher turret. Its encoder gives the turret heading, see LauncherHeadingPID.
-    public DcMotor declinationMotor;
+    public DcMotorEx declinationMotor;
     // Right and left transfer motors, which feed into the flywheel.
     public DcMotorEx transferR;
     public DcMotorEx transferL;
@@ -78,7 +78,7 @@ public class Hardware {
 
         // The encoder is zeroed here, so turret heading 0 is wherever the turret points at INIT.
         // LauncherHeadingPID sets raw power itself; RUN_WITHOUT_ENCODER still lets it read position.
-        declinationMotor = opMode.hardwareMap.get(DcMotor.class, "declinationMotor");
+        declinationMotor = opMode.hardwareMap.get(DcMotorEx.class, "declinationMotor");
         declinationMotor.setDirection(RobotParams.declinationMotorDirection);
         declinationMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         declinationMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);

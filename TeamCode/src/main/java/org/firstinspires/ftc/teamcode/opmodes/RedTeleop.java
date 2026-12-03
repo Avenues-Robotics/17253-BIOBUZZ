@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -23,6 +24,7 @@ import org.firstinspires.ftc.teamcode.tasks.BlockerController;
 import org.firstinspires.ftc.teamcode.tasks.FiringSequence;
 import org.firstinspires.ftc.teamcode.tasks.FlowerIntakeController;
 import org.firstinspires.ftc.teamcode.tasks.LocalizationOffsetor;
+import org.firstinspires.ftc.teamcode.tasks.Relocalizer;
 import org.firstinspires.ftc.teamcode.tasks.SOTMPoseSupplier;
 import org.firstinspires.ftc.teamcode.tasks.ShootOffTheMove;
 import org.firstinspires.ftc.teamcode.tasks.ShootOnTheMove;
@@ -50,6 +52,8 @@ public class RedTeleop extends PeregrineOpMode {
 
     public static double transferSpeed = 1;
 
+    ElapsedTime cycleTime;
+
     /** @return the field origin; teleop doesn't assume a known start */
     @Override
     public Pose2D startingPose() {
@@ -70,7 +74,9 @@ public class RedTeleop extends PeregrineOpMode {
         ShootOnTheMove shootOnTheMove = new ShootOnTheMove(this);
         SOTMPoseSupplier sotmPoseSupplier = new SOTMPoseSupplier(this, shootOnTheMove);
 
-        LocalizationOffsetor offsetor = new LocalizationOffsetor(this, shootOnTheMove);
+        Task relocalizer = new TeleopTask(this, new Relocalizer(this,
+                new Pose2D(DistanceUnit.CM, 31.376, -152.111, AngleUnit.RADIANS, Math.PI/2)),
+                () -> gamepad1.dpad_down, true);
 
         // Runs the transfer constantly, except while a firing sequence is running.
         Task transferController = new TeleopTask(this,
@@ -109,7 +115,7 @@ public class RedTeleop extends PeregrineOpMode {
                 reverseTransferController,
                 teleopMovement,
                 flowerIntakeController,
-                offsetor
+                relocalizer
         );
     }
 
@@ -130,11 +136,13 @@ public class RedTeleop extends PeregrineOpMode {
 
     @Override
     public void mainStart() {
-
+        cycleTime = new ElapsedTime();
     }
 
     @Override
     public void mainLoop() {
+        telem.addData("Cycle Time", cycleTime.milliseconds());
+        cycleTime.reset();
     }
 
     @Override
