@@ -6,6 +6,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.PeregrineOpMode;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
 import org.firstinspires.ftc.teamcode.peregrine.editables.GlobalVariables;
+import org.firstinspires.ftc.teamcode.utilities.Shoot;
 
 /**
  * Keeps a ShootOnTheMove aimed at the right hive by updating its hive pose every loop.
@@ -14,22 +15,22 @@ import org.firstinspires.ftc.teamcode.peregrine.editables.GlobalVariables;
  * field the robot is in (picks the x coordinate). Run this in parallel with the ShootOnTheMove it
  * feeds. It never finishes on its own.</p>
  */
-public class SOTMPoseSupplier extends Task {
+public class ShootPoseSupplier extends Task {
 
     // The task whose hive pose this supplies.
-    ShootOnTheMove shootOnTheMove;
+    Shoot shoot;
 
     /**
      * Creates the supplier and gives the ShootOnTheMove a placeholder hive at the field origin, so it
      * doesn't throw if it happens to run before this does.
      *
      * @param opMode the opMode whose localizer and globalVariables are read
-     * @param shootOnTheMove the task to keep updated
+     * @param shoot the task to keep updated
      */
-    public SOTMPoseSupplier(PeregrineOpMode opMode, ShootOnTheMove shootOnTheMove) {
+    public ShootPoseSupplier(PeregrineOpMode opMode, Shoot shoot) {
         this.opMode = opMode;
-        this.shootOnTheMove = shootOnTheMove;
-        shootOnTheMove.setHivePose(new Pose2D(DistanceUnit.CM, 0, 0, AngleUnit.RADIANS, 0));
+        this.shoot = shoot;
+        shoot.setHivePose(new Pose2D(DistanceUnit.CM, 0, 0, AngleUnit.RADIANS, 0));
     }
 
     /**
@@ -39,7 +40,7 @@ public class SOTMPoseSupplier extends Task {
      */
     @Override
     public boolean run() {
-        shootOnTheMove.setHivePose(new Pose2D(DistanceUnit.CM,
+        shoot.setHivePose(new Pose2D(DistanceUnit.CM,
                 // x: the hive on the same side of the field as the robot.
                 opMode.localizer.getPose().getX(DistanceUnit.CM) > 0 ? 49.64 : -49.64,
                 // y: the hive belonging to our alliance.
@@ -54,9 +55,9 @@ public class SOTMPoseSupplier extends Task {
 
     }
 
-    /** @return a fresh SOTMPoseSupplier feeding the same ShootOnTheMove */
+    /** @return a fresh ShootPoseSupplier feeding the same ShootOnTheMove */
     @Override
     public Task reset() {
-        return new SOTMPoseSupplier(opMode, shootOnTheMove);
+        return new ShootPoseSupplier(opMode, shoot);
     }
 }

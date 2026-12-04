@@ -3,30 +3,22 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-import org.firstinspires.ftc.teamcode.peregrine.core.tasks.InstantTask;
-import org.firstinspires.ftc.teamcode.peregrine.core.tasks.ParallelRaceTask;
 import org.firstinspires.ftc.teamcode.peregrine.core.tasks.ParallelTask;
-import org.firstinspires.ftc.teamcode.peregrine.core.tasks.SeriesTask;
 import org.firstinspires.ftc.teamcode.peregrine.core.tasks.TeleopMovement;
 import org.firstinspires.ftc.teamcode.peregrine.core.tasks.TeleopTask;
-import org.firstinspires.ftc.teamcode.peregrine.core.tasks.WaitTask;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.PeregrineOpMode;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
 import org.firstinspires.ftc.teamcode.peregrine.editables.GlobalVariables;
 import org.firstinspires.ftc.teamcode.peregrine.editables.RobotParams;
-import org.firstinspires.ftc.teamcode.tasks.BlockerController;
 import org.firstinspires.ftc.teamcode.tasks.FiringSequence;
 import org.firstinspires.ftc.teamcode.tasks.FlowerIntakeController;
-import org.firstinspires.ftc.teamcode.tasks.LocalizationOffsetor;
 import org.firstinspires.ftc.teamcode.tasks.Relocalizer;
-import org.firstinspires.ftc.teamcode.tasks.SOTMPoseSupplier;
-import org.firstinspires.ftc.teamcode.tasks.ShootOffTheMove;
+import org.firstinspires.ftc.teamcode.tasks.ShootPoseSupplier;
 import org.firstinspires.ftc.teamcode.tasks.ShootOnTheMove;
 import org.firstinspires.ftc.teamcode.tasks.TransferController;
 
@@ -72,7 +64,7 @@ public class RedTeleop extends PeregrineOpMode {
     @Override
     public Task defineTasks() {
         ShootOnTheMove shootOnTheMove = new ShootOnTheMove(this);
-        SOTMPoseSupplier sotmPoseSupplier = new SOTMPoseSupplier(this, shootOnTheMove);
+        ShootPoseSupplier shootPoseSupplier = new ShootPoseSupplier(this, shootOnTheMove);
 
         Task relocalizer = new TeleopTask(this, new Relocalizer(this,
                 new Pose2D(DistanceUnit.CM, 31.376, -152.111, AngleUnit.RADIANS, Math.PI/2)),
@@ -108,7 +100,7 @@ public class RedTeleop extends PeregrineOpMode {
                 ,true);
 
         return new ParallelTask(
-                sotmPoseSupplier,
+                shootPoseSupplier,
                 shootOnTheMove,
                 transferSequence,
                 transferController,

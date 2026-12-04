@@ -7,7 +7,7 @@ package org.firstinspires.ftc.teamcode.peregrine.editables;
  */
 public class GlobalVariables {
 
-    /** Which alliance this robot is on. Decides which hive SOTMPoseSupplier aims at. */
+    /** Which alliance this robot is on. Decides which hive ShootPoseSupplier aims at. */
     public enum Alliance {
         RED,
         BLUE

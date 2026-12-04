@@ -7,11 +7,12 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.PeregrineOpMode;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
+import org.firstinspires.ftc.teamcode.utilities.Shoot;
 
 @Config
 public class LocalizationOffsetor extends Task {
 
-    ShootOnTheMove sotm;
+    Shoot shoot;
 
     public static double increment = 1;
 
@@ -24,9 +25,9 @@ public class LocalizationOffsetor extends Task {
     boolean dpad_down_curr = false;
     boolean dpad_down_prev = true;
 
-    public LocalizationOffsetor(PeregrineOpMode opMode, ShootOnTheMove sotm) {
+    public LocalizationOffsetor(PeregrineOpMode opMode, Shoot shoot) {
         this.opMode = opMode;
-        this.sotm = sotm;
+        this.shoot = shoot;
     }
 
     @Override
@@ -95,11 +96,11 @@ public class LocalizationOffsetor extends Task {
 
     @Override
     public Task reset() {
-        return new LocalizationOffsetor(opMode, sotm);
+        return new LocalizationOffsetor(opMode, shoot);
     }
 
     private Pose2D getPoseDiff() {
-        Pose2D hivePose = sotm.getHivePose();
+        Pose2D hivePose = shoot.getHivePose();
         Pose2D robotPose = opMode.localizer.getPose();
 
         return new Pose2D(DistanceUnit.CM,

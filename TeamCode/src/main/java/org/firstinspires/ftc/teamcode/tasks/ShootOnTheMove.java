@@ -8,6 +8,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.PeregrineOpMode;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
+import org.firstinspires.ftc.teamcode.utilities.Shoot;
 
 /**
  * Aims the launcher while the robot is moving by aiming at a "virtual" hive that accounts for the
@@ -19,11 +20,11 @@ import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
  * depends on distance, and distance depends on the shifted pose, so the two are solved together by
  * iterating a few times.</p>
  *
- * <p>Call {@link #setHivePose(Pose2D)} before this runs (SOTMPoseSupplier does this every loop).
+ * <p>Call {@link #setHivePose(Pose2D)} before this runs (ShootPoseSupplier does this every loop).
  * It owns its ShootOffTheMove, so don't also add one to the task tree. It never finishes on its own.</p>
  */
 @Config
-public class ShootOnTheMove extends Task {
+public class ShootOnTheMove extends Shoot {
 
     // Does the actual aiming, pointed at the virtual hive computed in run().
     ShootOffTheMove shootOffTheMove;
