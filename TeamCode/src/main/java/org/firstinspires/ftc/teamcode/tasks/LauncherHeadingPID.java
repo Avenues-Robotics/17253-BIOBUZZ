@@ -131,7 +131,7 @@ public class LauncherHeadingPID extends Task {
         updateOffset();
 
         if(opMode.hardware.declinationMotor.getCurrent(CurrentUnit.AMPS) > stuckCurrent &&
-                timeSinceStuck.milliseconds() > unstuckTime) {
+                timeSinceStuck.milliseconds() > unstuckTime + 500) {
             timeSinceStuck.reset();
             unstuck = -Math.signum(output);
         }

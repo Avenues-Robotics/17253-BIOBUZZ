@@ -1,7 +1,10 @@
 package org.firstinspires.ftc.teamcode.tasks;
 
+import com.qualcomm.robotcore.util.ElapsedTime;
+
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.PeregrineOpMode;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
+import org.firstinspires.ftc.teamcode.peregrine.editables.RobotParams;
 
 /**
  * <h3>Holds the launcher flywheel at a target velocity.</h3>
@@ -15,12 +18,20 @@ public class LauncherVelocityController extends Task {
 
     public double Vtarg;
 
+    double p;
+    double i;
+
+    ElapsedTime dt;
+
     /**
      * @param opMode the opMode whose {@code hardware.flywheel} this task drives
      */
     public LauncherVelocityController(PeregrineOpMode opMode) {
         this.opMode = opMode;
         Vtarg = 0;
+
+        p = 0;
+        i = 0;
     }
 
     /**
@@ -29,7 +40,6 @@ public class LauncherVelocityController extends Task {
      * @param Vtarg target velocity in encoder ticks per second
      */
     public void setVtarg(double Vtarg){
-        opMode.hardware.flywheel.setVelocity(Vtarg);
         this.Vtarg = Vtarg;
     }
 
@@ -40,15 +50,20 @@ public class LauncherVelocityController extends Task {
      */
     @Override
     public boolean run() {
+        if(dt == null) dt = new ElapsedTime();
+        opMode.globalVariables.turretVelocityErrorTPS = -opMode.hardware.flywheel.getVelocity() + Vtarg;
+        i += opMode.globalVariables.turretVelocityErrorTPS * dt.seconds();
+        p = opMode.globalVariables.turretVelocityErrorTPS;
+        opMode.hardware.flywheel.setPower(p*RobotParams.flywheelP+i*RobotParams.flywheelI);
         opMode.telem.addData("Current Velocity", opMode.hardware.flywheel.getVelocity());
-        opMode.globalVariables.turretVelocityErrorTPS = opMode.hardware.flywheel.getVelocity() - Vtarg;
+        dt.reset();
         return false;
     }
 
     /** Stops the flywheel by setting its target velocity to 0. */
     @Override
     public void end() {
-        opMode.hardware.flywheel.setVelocity(0);
+        opMode.hardware.flywheel.setPower(0);
     }
 
     /**

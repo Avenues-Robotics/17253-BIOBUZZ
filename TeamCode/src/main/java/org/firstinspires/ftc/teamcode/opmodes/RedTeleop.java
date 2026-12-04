@@ -102,10 +102,10 @@ public class RedTeleop extends PeregrineOpMode {
                 this,
                 new FiringSequence(this),
 
-                () -> gamepad1.right_trigger>0.7 &&
-                        Math.abs(globalVariables.turretVelocityErrorTPS) < 25 &&
-                        Math.abs(globalVariables.turretHeadingErrorRad) < 0.05,
-                true);
+                () -> gamepad1.right_trigger>0.7
+//                        && Math.abs(globalVariables.turretVelocityErrorTPS) < 25
+//                        && Math.abs(globalVariables.turretHeadingErrorRad) < 0.05
+                ,true);
 
         return new ParallelTask(
                 sotmPoseSupplier,

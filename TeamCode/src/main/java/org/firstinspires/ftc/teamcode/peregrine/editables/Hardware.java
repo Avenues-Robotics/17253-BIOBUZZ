@@ -73,8 +73,8 @@ public class Hardware {
         // Closed-loop velocity control on the hub, so setVelocity() holds a speed in ticks per second.
         flywheel = opMode.hardwareMap.get(DcMotorEx.class, "flywheel");
         flywheel.setDirection(RobotParams.flywheelDirection);
-        flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheel.setVelocityPIDFCoefficients(RobotParams.flywheelP, RobotParams.flywheelI, 0, 0);
+        flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+//        flywheel.setVelocityPIDFCoefficients(RobotParams.flywheelP, RobotParams.flywheelI, 0, 0);
 
         // The encoder is zeroed here, so turret heading 0 is wherever the turret points at INIT.
         // LauncherHeadingPID sets raw power itself; RUN_WITHOUT_ENCODER still lets it read position.
