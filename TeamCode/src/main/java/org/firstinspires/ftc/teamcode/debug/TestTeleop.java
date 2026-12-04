@@ -1,5 +1,5 @@
 
-package org.firstinspires.ftc.teamcode.qa;
+package org.firstinspires.ftc.teamcode.debug;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
