@@ -18,9 +18,11 @@ import org.firstinspires.ftc.teamcode.peregrine.editables.RobotParams;
 import org.firstinspires.ftc.teamcode.tasks.FiringSequence;
 import org.firstinspires.ftc.teamcode.tasks.FlowerIntakeController;
 import org.firstinspires.ftc.teamcode.tasks.Relocalizer;
+import org.firstinspires.ftc.teamcode.tasks.ShootOffTheMove;
 import org.firstinspires.ftc.teamcode.tasks.ShootPoseSupplier;
 import org.firstinspires.ftc.teamcode.tasks.ShootOnTheMove;
 import org.firstinspires.ftc.teamcode.tasks.TransferController;
+import org.firstinspires.ftc.teamcode.utilities.Shoot;
 
 /**
  * Red alliance teleop. The driver drives with gamepad1, the launcher aims and spins up on its own
@@ -63,8 +65,8 @@ public class RedTeleop extends PeregrineOpMode {
      */
     @Override
     public Task defineTasks() {
-        ShootOnTheMove shootOnTheMove = new ShootOnTheMove(this);
-        ShootPoseSupplier shootPoseSupplier = new ShootPoseSupplier(this, shootOnTheMove);
+        Shoot shoot = new ShootOffTheMove(this);
+        ShootPoseSupplier shootPoseSupplier = new ShootPoseSupplier(this, shoot);
 
         Task relocalizer = new TeleopTask(this, new Relocalizer(this,
                 new Pose2D(DistanceUnit.CM, 31.376, -152.111, AngleUnit.RADIANS, Math.PI/2)),
@@ -101,7 +103,7 @@ public class RedTeleop extends PeregrineOpMode {
 
         return new ParallelTask(
                 shootPoseSupplier,
-                shootOnTheMove,
+                shoot,
                 transferSequence,
                 transferController,
                 reverseTransferController,

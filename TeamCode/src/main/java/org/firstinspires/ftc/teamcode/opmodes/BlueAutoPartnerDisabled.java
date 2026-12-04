@@ -16,9 +16,11 @@ import org.firstinspires.ftc.teamcode.peregrine.editables.GlobalVariables;
 import org.firstinspires.ftc.teamcode.peregrine.editables.RobotParams;
 import org.firstinspires.ftc.teamcode.tasks.FiringSequence;
 import org.firstinspires.ftc.teamcode.tasks.FlowerIntakeController;
+import org.firstinspires.ftc.teamcode.tasks.ShootOffTheMove;
 import org.firstinspires.ftc.teamcode.tasks.ShootPoseSupplier;
 import org.firstinspires.ftc.teamcode.tasks.ShootOnTheMove;
 import org.firstinspires.ftc.teamcode.tasks.TransferController;
+import org.firstinspires.ftc.teamcode.utilities.Shoot;
 
 /**
  * Blue alliance autonomous for when our alliance partner is disabled, so this robot runs the whole
@@ -49,8 +51,8 @@ public class BlueAutoPartnerDisabled extends PeregrineOpMode {
         TransferController transferController = new TransferController(this, 1);
 
         // Keeps the launcher aimed and spun up at the correct hive the whole match.
-        ShootOnTheMove shootOnTheMove = new ShootOnTheMove(this);
-        ShootPoseSupplier shootPoseSupplier = new ShootPoseSupplier(this, shootOnTheMove);
+        Shoot shoot = new ShootOffTheMove(this);
+        ShootPoseSupplier shootPoseSupplier = new ShootPoseSupplier(this, shoot);
 
         // Route steps, in order. Each PIDHold is paired with the WaitTask after it as a timeout.
         // Wait for the flywheel to spin up, then fire the preloads.
@@ -161,7 +163,7 @@ public class BlueAutoPartnerDisabled extends PeregrineOpMode {
                         park
                 ),
                 transferController,
-                shootOnTheMove,
+                shoot,
                 shootPoseSupplier
         );
     }
@@ -197,40 +199,40 @@ public class BlueAutoPartnerDisabled extends PeregrineOpMode {
 
     /** @return the right-side start and shooting position */
     private Pose2D blue_right() {
-        return new Pose2D(DistanceUnit.CM, 154.826, -42.406, AngleUnit.RADIANS, Math.PI);
+        return new Pose2D(DistanceUnit.CM, 161.474, -33.778, AngleUnit.RADIANS, Math.PI);
     }
 
     /** @return the blue flower intake position */
     private Pose2D blue_flower_setup() {
-        return new Pose2D(DistanceUnit.CM, 52.191, -133.518, AngleUnit.RADIANS, -Math.PI/2);
+        return new Pose2D(DistanceUnit.CM, 58.839, -124.890, AngleUnit.RADIANS, -Math.PI/2);
     }
 
     private Pose2D blue_flower_intake() {
-        return new Pose2D(DistanceUnit.CM, 52.191, -153.518, AngleUnit.RADIANS, -Math.PI/2);
+        return new Pose2D(DistanceUnit.CM, 58.839, -144.89, AngleUnit.RADIANS, -Math.PI/2);
     }
 
     /** @return the end of the garden intake run */
     private Pose2D blue_garden() {
-        return new Pose2D(DistanceUnit.CM, 145.584, -157.174, AngleUnit.RADIANS, 0);
+        return new Pose2D(DistanceUnit.CM, 152.232, -148.546, AngleUnit.RADIANS, 0);
     }
 
     /** @return the park position, also used as a waypoint between other spots */
     private Pose2D blue_park() {
-        return new Pose2D(DistanceUnit.CM, -59.960, -142.968, AngleUnit.RADIANS, Math.PI);
+        return new Pose2D(DistanceUnit.CM, -53.312, -134.340, AngleUnit.RADIANS, Math.PI);
     }
 
     /** @return the left flower intake position */
     private Pose2D blue_left_flower() {
-        return new Pose2D(DistanceUnit.CM, -149.156, -58.051, AngleUnit.RADIANS, Math.PI);
+        return new Pose2D(DistanceUnit.CM, -142.508, -49.423, AngleUnit.RADIANS, Math.PI);
     }
 
     /** @return the left-side shooting position */
     private Pose2D blue_left() {
-        return new Pose2D(DistanceUnit.CM, -168.720, -18.409, AngleUnit.RADIANS, 0);
+        return new Pose2D(DistanceUnit.CM, -162.072, -9.781, AngleUnit.RADIANS, 0);
     }
 
     /** @return the spot that lines the robot up before driving through the garden */
     private Pose2D blue_garden_setup() {
-        return new Pose2D(DistanceUnit.CM, 95.229, -130.346, AngleUnit.RADIANS, -0.261);
+        return new Pose2D(DistanceUnit.CM, 101.877, -121.718, AngleUnit.RADIANS, -0.261);
     }
 }
