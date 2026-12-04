@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -18,7 +19,6 @@ import org.firstinspires.ftc.teamcode.tasks.FiringSequence;
 import org.firstinspires.ftc.teamcode.tasks.FlowerIntakeController;
 import org.firstinspires.ftc.teamcode.tasks.ShootOffTheMove;
 import org.firstinspires.ftc.teamcode.tasks.ShootPoseSupplier;
-import org.firstinspires.ftc.teamcode.tasks.ShootOnTheMove;
 import org.firstinspires.ftc.teamcode.tasks.TransferController;
 import org.firstinspires.ftc.teamcode.utilities.Shoot;
 
@@ -31,7 +31,7 @@ import org.firstinspires.ftc.teamcode.utilities.Shoot;
  * transfer run in parallel for the whole match.</p>
  */
 @Autonomous
-public class BlueAutoPartnerDisabled extends PeregrineOpMode {
+public class AutoPartnerDisabled extends PeregrineOpMode {
     /** @return the blue right-side starting position, which is also the first shooting spot */
     @Override
     public Pose2D startingPose() {
@@ -173,6 +173,7 @@ public class BlueAutoPartnerDisabled extends PeregrineOpMode {
     public void initStart() {
         hardware.blocker.setPosition(RobotParams.positionBlockerClosed);
         hardware.flowerIntake.setPosition(RobotParams.positionFlowerIntakeClosed);
+        hardware.declinationMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     @Override

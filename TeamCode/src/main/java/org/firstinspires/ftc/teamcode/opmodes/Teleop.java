@@ -20,7 +20,6 @@ import org.firstinspires.ftc.teamcode.tasks.FlowerIntakeController;
 import org.firstinspires.ftc.teamcode.tasks.Relocalizer;
 import org.firstinspires.ftc.teamcode.tasks.ShootOffTheMove;
 import org.firstinspires.ftc.teamcode.tasks.ShootPoseSupplier;
-import org.firstinspires.ftc.teamcode.tasks.ShootOnTheMove;
 import org.firstinspires.ftc.teamcode.tasks.TransferController;
 import org.firstinspires.ftc.teamcode.utilities.Shoot;
 
@@ -32,7 +31,7 @@ import org.firstinspires.ftc.teamcode.utilities.Shoot;
  */
 @TeleOp
 @Config
-public class RedTeleop extends PeregrineOpMode {
+public class Teleop extends PeregrineOpMode {
 
     // True while a firing sequence is running, which pauses the background transfer.
     boolean sequenceActive;
@@ -116,10 +115,7 @@ public class RedTeleop extends PeregrineOpMode {
     /** Closes the blocker and sets the alliance to red so the right hive is targeted. */
     @Override
     public void initStart() {
-        hardware.blocker.setPosition(RobotParams.positionBlockerClosed);
-        hardware.flowerIntake.setPosition(RobotParams.positionFlowerIntakeClosed);
         globalVariables.alliance = GlobalVariables.Alliance.BLUE;
-        hardware.declinationMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         hardware.declinationMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
@@ -130,6 +126,8 @@ public class RedTeleop extends PeregrineOpMode {
 
     @Override
     public void mainStart() {
+        hardware.blocker.setPosition(RobotParams.positionBlockerClosed);
+        hardware.flowerIntake.setPosition(RobotParams.positionFlowerIntakeClosed);
         cycleTime = new ElapsedTime();
     }
 
