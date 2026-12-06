@@ -30,7 +30,7 @@ import org.firstinspires.ftc.teamcode.utilities.Shoot;
  * whether or not it has fully settled. Shooting on the move, hive selection, and the background
  * transfer run in parallel for the whole match.</p>
  */
-@Autonomous
+@Autonomous(name = "Partner Disabled", group = "AA Match")
 public class AutoPartnerDisabled extends PeregrineOpMode {
     /** @return the blue right-side starting position, which is also the first shooting spot */
     @Override
@@ -62,12 +62,14 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
         PIDHold gardenIntakeSetup = new PIDHold(this, blue_garden_setup());
         WaitTask wait2 = new WaitTask(this, 1000);
         PIDHold gardenIntake = new PIDHold(this, blue_garden());
-        WaitTask wait3 = new WaitTask(this, 1800);
+        WaitTask wait3 = new WaitTask(this, 1000);
         // Come back past the start, then over to the left shooting spot and fire.
         PIDHold leftInjection1 = new PIDHold(this, blue_right());
         WaitTask wait4 = new WaitTask(this, 1500);
+        PIDHold underHiveControl = new PIDHold(this, under_hive_control());
+        WaitTask wait4AndAHalf = new WaitTask(this, 1400);
         PIDHold shoot2 = new PIDHold(this, blue_left());
-        WaitTask wait5 = new WaitTask(this, 3000);
+        WaitTask wait5 = new WaitTask(this, 2700);
         FiringSequence firingSequence2 = new FiringSequence(this);
         // Go via the park spot to the blue flower to intake.
         PIDHold rightInjection1 = new PIDHold(this, blue_park());
@@ -79,12 +81,13 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
         PIDHold leftInjection2 = new PIDHold(this, blue_park());
         WaitTask wait8 = new WaitTask(this, 1000);
         PIDHold shoot3 = new PIDHold(this, blue_left());
-        WaitTask wait9 = new WaitTask(this, 1500);
+        WaitTask wait9 = new WaitTask(this, 1300);
         FiringSequence firingSequence3 = new FiringSequence(this);
         // Via the park spot to the left flower, intake, and fire from there.
+        FlowerIntakeController flowerIntakeController2 = new FlowerIntakeController(this);
         PIDHold setup = new PIDHold(this, blue_park());
         WaitTask wait10 = new WaitTask(this, 1000);
-        PIDHold leftFlower = new PIDHold(this, blue_left_flower());
+        PIDHold leftFlower = new PIDHold(this, blue_left_flower_setup());
         WaitTask wait11 = new WaitTask( this, 1500);
         FiringSequence firingSequence4 = new FiringSequence(this);
         // Finish in the park spot.
@@ -104,10 +107,14 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
                                 gardenIntake,
                                 wait3
                         ),
-                        new ParallelRaceTask(
-                                leftInjection1,
-                                wait4
-                        ),
+//                        new ParallelRaceTask(
+//                                leftInjection1,
+//                                wait4
+//                        ),
+//                        new ParallelRaceTask(
+//                                underHiveControl,
+//                                wait4AndAHalf
+//                        ),
                         new ParallelRaceTask(
                                 shoot2,
                                 wait5
@@ -117,7 +124,7 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
                                 rightInjection1,
                                 wait6
                         ),
-                        new ParallelTask(flowerIntakeController1, new SeriesTask(
+                        new ParallelRaceTask(new SeriesTask(new WaitTask(this, 500), flowerIntakeController1), new SeriesTask(
                         new ParallelRaceTask(
                                 blueFlower,
                                 wait7
@@ -125,6 +132,14 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
                         new ParallelRaceTask(
                                 new PIDHold(this, blue_flower_intake()),
                                 new WaitTask(this, 500)
+                        ),
+                        new ParallelRaceTask(
+                                new PIDHold(this, blue_flower_setup()),
+                                new WaitTask(this, 100)
+                        ),
+                        new ParallelRaceTask(
+                                new PIDHold(this, blue_flower_intake()),
+                                new WaitTask(this, 200)
                         ),
                         new ParallelRaceTask(
                                 new PIDHold(this, blue_flower_setup()),
@@ -151,6 +166,7 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
                                 wait9
                         ),
                         firingSequence3,
+                        new ParallelRaceTask(flowerIntakeController2, new SeriesTask(
                         new ParallelRaceTask(
                                 setup,
                                 wait10
@@ -159,6 +175,34 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
                                 leftFlower,
                                 wait11
                         ),
+                        new ParallelRaceTask(
+                                new PIDHold(this, blue_left_flower_intake()),
+                                new WaitTask(this, 500)
+                        ),
+                        new ParallelRaceTask(
+                                new PIDHold(this, blue_left_flower_setup()),
+                                new WaitTask(this, 100)
+                        ),
+                        new ParallelRaceTask(
+                                new PIDHold(this, blue_left_flower_intake()),
+                                new WaitTask(this, 200)
+                        ),
+                        new ParallelRaceTask(
+                                new PIDHold(this, blue_left_flower_setup()),
+                                new WaitTask(this, 100)
+                        ),
+                        new ParallelRaceTask(
+                                new PIDHold(this, blue_left_flower_intake()),
+                                new WaitTask(this, 200)
+                        ),
+                        new ParallelRaceTask(
+                                new PIDHold(this, blue_left_flower_setup()),
+                                new WaitTask(this, 100)
+                        ),
+                        new ParallelRaceTask(
+                                new PIDHold(this, blue_left_flower_intake()),
+                                new WaitTask(this, 200)
+                        ))),
                         firingSequence4,
                         park
                 ),
@@ -173,6 +217,7 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
     public void initStart() {
         hardware.blocker.setPosition(RobotParams.positionBlockerClosed);
         hardware.flowerIntake.setPosition(RobotParams.positionFlowerIntakeClosed);
+        hardware.declinationMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         hardware.declinationMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
@@ -188,7 +233,9 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
 
     @Override
     public void mainLoop() {
-
+        telem.addData("x", localizer.getPose().getX(DistanceUnit.CM));
+        telem.addData("y", localizer.getPose().getY(DistanceUnit.CM));
+        telem.addData("h", localizer.getPose().getHeading(AngleUnit.RADIANS));
     }
 
     @Override
@@ -205,7 +252,7 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
 
     /** @return the blue flower intake position */
     private Pose2D blue_flower_setup() {
-        return new Pose2D(DistanceUnit.CM, 58.839, -124.890, AngleUnit.RADIANS, -Math.PI/2);
+        return new Pose2D(DistanceUnit.CM, 58.839, -110.890, AngleUnit.RADIANS, -Math.PI/2);
     }
 
     private Pose2D blue_flower_intake() {
@@ -214,7 +261,7 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
 
     /** @return the end of the garden intake run */
     private Pose2D blue_garden() {
-        return new Pose2D(DistanceUnit.CM, 152.232, -148.546, AngleUnit.RADIANS, 0);
+        return new Pose2D(DistanceUnit.CM, 152.232, -158.546, AngleUnit.RADIANS, 0);
     }
 
     /** @return the park position, also used as a waypoint between other spots */
@@ -223,17 +270,24 @@ public class AutoPartnerDisabled extends PeregrineOpMode {
     }
 
     /** @return the left flower intake position */
-    private Pose2D blue_left_flower() {
-        return new Pose2D(DistanceUnit.CM, -142.508, -49.423, AngleUnit.RADIANS, Math.PI);
+    private Pose2D blue_left_flower_setup() {
+        return new Pose2D(DistanceUnit.CM, -132.508, -49.423, AngleUnit.RADIANS, Math.PI);
+    }
+
+    private Pose2D blue_left_flower_intake() {
+        return new Pose2D(DistanceUnit.CM, -152.508, -49.423, AngleUnit.RADIANS, Math.PI);
     }
 
     /** @return the left-side shooting position */
     private Pose2D blue_left() {
-        return new Pose2D(DistanceUnit.CM, -162.072, -9.781, AngleUnit.RADIANS, 0);
+        return new Pose2D(DistanceUnit.CM, -162.072, -25, AngleUnit.RADIANS, Math.PI);
     }
 
     /** @return the spot that lines the robot up before driving through the garden */
     private Pose2D blue_garden_setup() {
         return new Pose2D(DistanceUnit.CM, 101.877, -121.718, AngleUnit.RADIANS, -0.261);
+    }
+    private Pose2D under_hive_control() {
+        return new Pose2D(DistanceUnit.CM, -50, -25, AngleUnit.RADIANS, Math.PI);
     }
 }

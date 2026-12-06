@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -9,6 +10,7 @@ import org.firstinspires.ftc.teamcode.peregrine.core.tasks.WaitTask;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.PeregrineOpMode;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
 
+@Autonomous(name = "Set Position Right", group = "AAA setup")
 public class SetStartPositionRight extends PeregrineOpMode {
     @Override
     public Pose2D startingPose() {

@@ -29,7 +29,7 @@ import org.firstinspires.ftc.teamcode.utilities.Shoot;
  *
  * <p>The transfer runs constantly in the background, except while a firing sequence is running.</p>
  */
-@TeleOp
+@TeleOp(name = "Teleop", group = "AA Match")
 @Config
 public class Teleop extends PeregrineOpMode {
 
@@ -50,7 +50,7 @@ public class Teleop extends PeregrineOpMode {
     /** @return the field origin; teleop doesn't assume a known start */
     @Override
     public Pose2D startingPose() {
-        return new Pose2D(DistanceUnit.CM, 161.474, -33.778, AngleUnit.RADIANS, Math.PI);
+        return null;
     }
     @Override
     public boolean buildOptimalityEngine() { // SHOULD WORK WITHOUT SD CARD cause i made the method public instead of protected in calibration and paregrine opmode
