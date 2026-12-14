@@ -25,6 +25,9 @@ public class Localizer extends Task {
     // True until the first run(), which is when the Pinpoint's position gets set to startingPose.
     boolean firstCall;
 
+    private double offsetX = 0;
+    private double offsetY = 0;
+
     /**
      * Stores startingPose. The Pinpoint's position is not set here but on the first run(), at the
      * start of the match, which gives the Pinpoint all of INIT to finish setting up after Hardware
@@ -37,11 +40,19 @@ public class Localizer extends Task {
         this.opMode = opMode;
         this.startingPose = startingPose;
         firstCall = true;
+        if (startingPose != null) opMode.hardware.odo.resetPosAndIMU();
+    }
+
+    public Localizer (PeregrineOpMode opMode) {
+        this(opMode, null);
     }
 
     /** Field-frame pose from the most recent update(). */
     public Pose2D getPose() {
-        return opMode.hardware.odo.getPosition();
+        Pose2D pinpointPose = opMode.hardware.odo.getPosition();
+        return new Pose2D(DistanceUnit.CM, pinpointPose.getX(DistanceUnit.CM) + offsetX,
+                pinpointPose.getY(DistanceUnit.CM) + offsetY, AngleUnit.RADIANS,
+                pinpointPose.getHeading(AngleUnit.RADIANS));
     }
 
     /** Field-frame x velocity, in distanceUnit per second. */
@@ -80,7 +91,7 @@ public class Localizer extends Task {
     public boolean run() {
         // Set the starting pose once, now that the Pinpoint has had time to become ready.
         if(firstCall) {
-            opMode.hardware.odo.setPosition(startingPose);
+            if (startingPose != null) opMode.hardware.odo.setPosition(startingPose);
             firstCall = false;
         }
         opMode.hardware.odo.update();
@@ -96,4 +107,14 @@ public class Localizer extends Task {
         return new Localizer(opMode, startingPose);
     }
 
+    public double getOffsetX(){return offsetX;}
+    public double getOffsetY(){return offsetY;}
+    public void setOffsetX(double offsetX){this.offsetX = offsetX;}
+    public void setOffsetY(double offsetY){this.offsetY = offsetY;}
+
+    public void setPose(Pose2D newPose) {
+        opMode.hardware.odo.setPosition(newPose);
+        offsetX = 0;
+        offsetY = 0;
+    }
 }

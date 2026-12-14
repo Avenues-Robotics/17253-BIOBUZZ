@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.debug;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -9,14 +10,13 @@ import org.firstinspires.ftc.teamcode.peregrine.core.tasks.PIDHold;
 import org.firstinspires.ftc.teamcode.peregrine.core.tasks.ParallelRaceTask;
 import org.firstinspires.ftc.teamcode.peregrine.core.tasks.ParallelTask;
 import org.firstinspires.ftc.teamcode.peregrine.core.tasks.SeriesTask;
-import org.firstinspires.ftc.teamcode.peregrine.core.tasks.TeleopTask;
 import org.firstinspires.ftc.teamcode.peregrine.core.tasks.WaitTask;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.PeregrineOpMode;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
 import org.firstinspires.ftc.teamcode.peregrine.editables.GlobalVariables;
 import org.firstinspires.ftc.teamcode.peregrine.editables.RobotParams;
 import org.firstinspires.ftc.teamcode.tasks.FiringSequence;
-import org.firstinspires.ftc.teamcode.tasks.SOTMPoseSupplier;
+import org.firstinspires.ftc.teamcode.tasks.ShootPoseSupplier;
 import org.firstinspires.ftc.teamcode.tasks.ShootOnTheMove;
 import org.firstinspires.ftc.teamcode.tasks.TransferController;
 
@@ -46,12 +46,11 @@ public class TestAuto extends PeregrineOpMode {
         globalVariables.alliance = GlobalVariables.Alliance.BLUE;
 
         // Runs the transfer constantly, except while a FiringSequence has control of it.
-        TeleopTask transferController = new TeleopTask(this,
-                new TransferController(this, 1), () -> !globalVariables.sequenceActive, false);
+        TransferController transferController = new TransferController(this, 1);
 
         // Keeps the launcher aimed and spun up at the correct hive the whole time.
         ShootOnTheMove shootOnTheMove = new ShootOnTheMove(this);
-        SOTMPoseSupplier sotmPoseSupplier = new SOTMPoseSupplier(this, shootOnTheMove);
+        ShootPoseSupplier shootPoseSupplier = new ShootPoseSupplier(this, shootOnTheMove);
 
         // Route steps, in order. Each PIDHold is paired with the WaitTask after it as a timeout.
         // Wait for the flywheel, fire the preloads, intake at the flower, return and fire.
@@ -92,7 +91,7 @@ public class TestAuto extends PeregrineOpMode {
             ),
             shootOnTheMove,
             transferController,
-            sotmPoseSupplier
+                shootPoseSupplier
         );
     }
 
@@ -100,6 +99,7 @@ public class TestAuto extends PeregrineOpMode {
     @Override
     public void initStart() {
         hardware.blocker.setPosition(RobotParams.positionBlockerClosed);
+        hardware.declinationMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
     }
 
     @Override

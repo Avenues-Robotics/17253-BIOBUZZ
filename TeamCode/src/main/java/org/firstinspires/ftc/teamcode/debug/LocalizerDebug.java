@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
 public class LocalizerDebug extends PeregrineOpMode {
     @Override
     public Pose2D startingPose() {
-        return new Pose2D(DistanceUnit.CM, 0, 0, AngleUnit.RADIANS, 0);
+        return null;
     }
 
     @Override

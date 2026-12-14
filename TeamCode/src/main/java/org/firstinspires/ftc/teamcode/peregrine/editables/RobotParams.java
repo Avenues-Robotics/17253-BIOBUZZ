@@ -45,11 +45,14 @@ public final class RobotParams {
     public static DcMotor.Direction transferLDirection = DcMotor.Direction.FORWARD;
 
     // Gains for the flywheel's on-hub velocity controller, read by Hardware at INIT.
-    public static double flywheelP = 200;
-    public static double flywheelI = 4;
+    public static double flywheelP = 0.04;
+    public static double flywheelI = 0.0001;
 
     // Blocker servo positions (0 to 1) for letting balls through and holding them back.
     // Find new values with ServoDebug.
     public static double positionBlockerOpen = 0.09;
     public static double positionBlockerClosed = 0.15;
+
+    public static double positionFlowerIntakeOpen = 0.7;
+    public static double positionFlowerIntakeClosed = 0.5;
 }

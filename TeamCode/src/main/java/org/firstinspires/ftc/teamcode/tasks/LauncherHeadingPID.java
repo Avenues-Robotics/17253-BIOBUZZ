@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.tasks;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.PeregrineOpMode;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
 
@@ -31,7 +32,7 @@ public class LauncherHeadingPID extends Task {
     public static double kd = 0.00218; // derivative, power per tooth/second of error change
     public static double kf; // static friction feedforward, applied in the direction of the error (0 by default)
     public static double ticksPerRev = 384.7; // encoder ticks per output shaft revolution of declinationMotor
-    public static double dontGoThrough = 1.8; // heading (radians) the turret must never pass through, e.g. a hard stop
+    public static double dontGoThrough = 3.6; // heading (radians) the turret must never pass through, e.g. a hard stop
     double integral; // running sum of error * deltaTime, in tooth-seconds
     double previousError; // last loop's error in teeth, for the derivative term
 
@@ -50,6 +51,13 @@ public class LauncherHeadingPID extends Task {
     double output; // motor power sent to declinationMotor on the last loop
     double ThetaTarget; // thetaTarget shifted by dontGoThrough, recomputed every loop so thetaTarget itself stays unchanged
 
+    double offset;
+
+    public static long unstuckTime = 200;
+    public static double stuckCurrent = 8;
+    ElapsedTime timeSinceStuck;
+    double unstuck;
+
     /**
      * Creates the controller with a target heading of 0 and its integral and derivative state cleared.
      *
@@ -58,7 +66,6 @@ public class LauncherHeadingPID extends Task {
     public LauncherHeadingPID(PeregrineOpMode opMode) {
 
         this.opMode = opMode;
-        runtime = new ElapsedTime();
         thetaTarget = 0;
         thetaCurrent = 0;
         integral = 0;
@@ -76,6 +83,11 @@ public class LauncherHeadingPID extends Task {
 
         // One full turn (2pi radians) divided across the launcher gear's teeth.
         radPerTooth = ((360.0 * Math.PI)/180.0)/launcherTeeth;
+
+        offset = 0;
+
+        timeSinceStuck = new ElapsedTime(unstuckTime + 100);
+        unstuck = 0;
     }
     /**
      * Sets the heading the turret should turn to.
@@ -87,7 +99,7 @@ public class LauncherHeadingPID extends Task {
      * @param thetaTarget target heading in radians, relative to the robot
      */
     public void setTheta(double thetaTarget){
-        this.thetaTarget = thetaTarget;
+        this.thetaTarget = thetaTarget - Math.PI; // This is yucky and temporary for the moment while v1 is being used in comp with the turret backwards at init
 
     }
 
@@ -101,7 +113,7 @@ public class LauncherHeadingPID extends Task {
         int ticks = opMode.hardware.declinationMotor.getCurrentPosition();
         double motorRevs = ticks / ticksPerRev;
         double teethTraveled = motorRevs * motorPinionTeeth;
-        return teethTraveled * radPerTooth; // radians
+        return teethTraveled * radPerTooth + offset; // radians
     }
 
     /**
@@ -113,6 +125,18 @@ public class LauncherHeadingPID extends Task {
     @Override
     public boolean run() {
 
+        if(runtime == null) runtime = new ElapsedTime();
+
+        opMode.telem.addData("Theta target", thetaTarget);
+
+        updateOffset();
+
+        if(opMode.hardware.declinationMotor.getCurrent(CurrentUnit.AMPS) > stuckCurrent &&
+                timeSinceStuck.milliseconds() > unstuckTime + 500) {
+            timeSinceStuck.reset();
+            unstuck = -Math.signum(output);
+        }
+
         // Shift both headings so dontGoThrough sits at the 0/2pi seam, then wrap into [0, 2pi).
         // Since the error below is not wrapped, the turret can never be told to cross that seam.
         thetaCurrent = mod((readTheta()-dontGoThrough), (2 * Math.PI));
@@ -121,6 +145,8 @@ public class LauncherHeadingPID extends Task {
         // Error in radians, then converted to launcher gear teeth so the gains are per tooth.
         errorRad = ThetaTarget - thetaCurrent;
         error = errorRad / radPerTooth;
+
+        opMode.globalVariables.turretHeadingErrorRad = -errorRad;
 
         // Proportional term
         double proportionalTerm = kp * error;
@@ -140,7 +166,7 @@ public class LauncherHeadingPID extends Task {
 
         // Sum the terms and send them to the motor as power.
         output = proportionalTerm + integralTerm + derivativeTerm + feedforward;
-        opMode.hardware.declinationMotor.setPower(output);
+        opMode.hardware.declinationMotor.setPower(timeSinceStuck.milliseconds() > unstuckTime ? output : unstuck);
 
         // Save this loop's error and time for the next loop's derivative and deltaTime.
         previousError = error;
@@ -165,6 +191,25 @@ public class LauncherHeadingPID extends Task {
     @Override
     public Task reset() {
         return new LauncherHeadingPID(opMode);
+    }
+
+    boolean dpad_right_curr = false;
+    boolean dpad_right_prev = true;
+    boolean dpad_left_curr = false;
+    boolean dpad_left_prev = true;
+
+    public static double increment = 0.025;
+
+    private void updateOffset() {
+        dpad_right_curr = opMode.gamepad2.dpad_right;
+        dpad_left_curr = opMode.gamepad2.dpad_left;
+        if (dpad_right_curr &! dpad_right_prev) {
+            offset += increment;
+        } else if (dpad_left_curr &! dpad_left_prev) {
+            offset -= increment;
+        }
+        dpad_right_prev = dpad_right_curr;
+        dpad_left_prev = dpad_left_curr;
     }
 
     /**

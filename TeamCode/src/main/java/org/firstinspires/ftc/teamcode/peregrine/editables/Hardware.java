@@ -31,12 +31,14 @@ public class Hardware {
     // Launcher flywheel. A DcMotorEx so it can be run at a set velocity, see LauncherVelocityController.
     public DcMotorEx flywheel;
     // Turns the launcher turret. Its encoder gives the turret heading, see LauncherHeadingPID.
-    public DcMotor declinationMotor;
+    public DcMotorEx declinationMotor;
     // Right and left transfer motors, which feed into the flywheel.
-    public DcMotor transferR;
-    public DcMotor transferL;
+    public DcMotorEx transferR;
+    public DcMotorEx transferL;
     // Servo that blocks balls from reaching the flywheel until a shot is fired.
     public Servo blocker;
+
+    public Servo flowerIntake;
 
     /**
      * Maps and configures every device using the opMode's hardwareMap and the values in RobotParams.
@@ -49,7 +51,6 @@ public class Hardware {
         odo.setOffsets(RobotParams.odoXOffset, RobotParams.odoYOffset, RobotParams.distanceUnit);
         odo.setEncoderResolution(RobotParams.podType);
         odo.setEncoderDirections(RobotParams.xEncoderDirection, RobotParams.yEncoderDirection);
-        odo.resetPosAndIMU();
 
         // Open-loop power control: the drivetrain model was fitted against raw power, not encoder velocity.
         FR = opMode.hardwareMap.get(DcMotor.class, "FR");
@@ -72,26 +73,28 @@ public class Hardware {
         // Closed-loop velocity control on the hub, so setVelocity() holds a speed in ticks per second.
         flywheel = opMode.hardwareMap.get(DcMotorEx.class, "flywheel");
         flywheel.setDirection(RobotParams.flywheelDirection);
-        flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheel.setVelocityPIDFCoefficients(RobotParams.flywheelP, RobotParams.flywheelI, 0, 0);
+        flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+//        flywheel.setVelocityPIDFCoefficients(RobotParams.flywheelP, RobotParams.flywheelI, 0, 0);
 
         // The encoder is zeroed here, so turret heading 0 is wherever the turret points at INIT.
         // LauncherHeadingPID sets raw power itself; RUN_WITHOUT_ENCODER still lets it read position.
-        declinationMotor = opMode.hardwareMap.get(DcMotor.class, "declinationMotor");
+        declinationMotor = opMode.hardwareMap.get(DcMotorEx.class, "declinationMotor");
         declinationMotor.setDirection(RobotParams.declinationMotorDirection);
-        declinationMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         declinationMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         declinationMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Transfer motors run on open-loop power.
-        transferR = opMode.hardwareMap.get(DcMotor.class, "transferR");
+        transferR = opMode.hardwareMap.get(DcMotorEx.class, "transferR");
         transferR.setDirection(RobotParams.transferRDirection);
         transferR.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        transferL = opMode.hardwareMap.get(DcMotor.class, "transferL");
+        transferL = opMode.hardwareMap.get(DcMotorEx.class, "transferL");
         transferL.setDirection(RobotParams.transferLDirection);
         transferL.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         // Position is set by each opMode's initStart(), not here.
         blocker = opMode.hardwareMap.get(Servo.class, "blocker");
+
+        flowerIntake = opMode.hardwareMap.get(Servo.class, "flowerIntake");
+
     }
 }

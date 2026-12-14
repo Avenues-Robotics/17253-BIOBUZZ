@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.peregrine.core.tasks.ParallelTask;
 import org.firstinspires.ftc.teamcode.peregrine.core.tasks.WaitUntilTask;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.PeregrineOpMode;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
+import org.firstinspires.ftc.teamcode.peregrine.editables.RobotParams;
 import org.firstinspires.ftc.teamcode.tasks.LauncherVelocityController;
 
 /**
@@ -29,7 +30,7 @@ public class LauncherVelocityControllerDebug extends PeregrineOpMode {
     /** @return the field origin, since this opMode doesn't use the robot's position */
     @Override
     public Pose2D startingPose() {
-        return new Pose2D(DistanceUnit.CM, 0, 0, AngleUnit.RADIANS, 0);
+        return new Pose2D(DistanceUnit.CM, 154.826, -42.406, AngleUnit.RADIANS, Math.PI);
     }
 
     /**
@@ -46,7 +47,7 @@ public class LauncherVelocityControllerDebug extends PeregrineOpMode {
 
     @Override
     public void initStart() {
-
+        hardware.blocker.setPosition(RobotParams.positionBlockerOpen);
     }
 
     @Override
@@ -63,10 +64,19 @@ public class LauncherVelocityControllerDebug extends PeregrineOpMode {
     @Override
     public void mainLoop() {
         hardware.transferR.setPower(1);
+        telem.addData("distance", Math.hypot(
+                localizer.getPose().getX(DistanceUnit.CM) - 49.64,
+                localizer.getPose().getY(DistanceUnit.CM) - 31.29
+        ));
     }
 
     @Override
     public void end() {
 
+    }
+
+    @Override
+    public boolean buildOptimalityEngine() {
+        return false;
     }
 }

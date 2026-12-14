@@ -7,6 +7,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.PeregrineOpMode;
 import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
+import org.firstinspires.ftc.teamcode.utilities.Shoot;
 
 /**
  * <h3>Aims the launcher at the hive and sets the flywheel speed for the distance to it.</h3>
@@ -25,7 +26,7 @@ import org.firstinspires.ftc.teamcode.peregrine.core.utilities.Task;
  * its own.</p>
  */
 @Config
-public class ShootOffTheMove extends Task {
+public class ShootOffTheMove extends Shoot {
 
     // Flywheel speed fit: speed (ticks/s) = speedQuadratic * d^2 + speedLinear * d + speedConstant,
     // where d is the distance to the hive in cm.
@@ -52,6 +53,7 @@ public class ShootOffTheMove extends Task {
     public void setHivePose(Pose2D hivePose) {
         this.hivePose = hivePose;
     }
+    public Pose2D getHivePose() {return hivePose;}
 
     /**
      * Creates a ShootOffTheMove that reads the robot's pose from the Localizer, aiming at a hive at
