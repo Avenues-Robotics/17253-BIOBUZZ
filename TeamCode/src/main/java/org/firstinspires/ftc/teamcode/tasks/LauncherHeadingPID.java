@@ -66,7 +66,6 @@ public class LauncherHeadingPID extends Task {
     public LauncherHeadingPID(PeregrineOpMode opMode) {
 
         this.opMode = opMode;
-        runtime = new ElapsedTime();
         thetaTarget = 0;
         thetaCurrent = 0;
         integral = 0;
@@ -125,6 +124,8 @@ public class LauncherHeadingPID extends Task {
      */
     @Override
     public boolean run() {
+
+        if(runtime == null) runtime = new ElapsedTime();
 
         opMode.telem.addData("Theta target", thetaTarget);
 
